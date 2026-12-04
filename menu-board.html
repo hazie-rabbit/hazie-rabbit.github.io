@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Board — a free mobile menu page for your food business | Hazie</title>
+<meta name="description" content="Type your dishes and prices, get a clean mobile menu page link to share in your bio or on a QR code. Free, made by Hazie.">
+<style>
+  :root{
+    --cream:#FAF6EF; --sand:#F4EDE0; --green:#1B4332; --green-2:#2D6A4F;
+    --lime:#74C69D; --ink:#222222; --muted:#5C665F; --line:#E3DACA; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-text-size-adjust:100%}
+  a{color:var(--green-2)}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  header{border-bottom:1px solid var(--line); background:var(--cream)}
+  .head-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0}
+  .logo{font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--green); text-decoration:none}
+  .logo span{color:var(--lime)}
+  nav a{color:var(--muted); text-decoration:none; font-size:15px}
+  nav a:hover{color:var(--green)}
+  h1{font-size:clamp(28px,5vw,40px); line-height:1.15; letter-spacing:-.02em; color:var(--green); margin:36px 0 10px}
+  .lede{font-size:18px; color:var(--muted); max-width:640px; margin-bottom:28px}
+  .builder{display:grid; grid-template-columns:1fr 360px; gap:28px; align-items:start; padding-bottom:48px}
+  @media (max-width:820px){ .builder{grid-template-columns:1fr} }
+  .card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:22px}
+  label{display:block; font-size:14px; font-weight:700; color:var(--green); margin:16px 0 5px}
+  label:first-child{margin-top:0}
+  input[type=text], input[type=url], textarea{
+    width:100%; padding:11px 12px; font:inherit; font-size:15px; color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; background:var(--cream)}
+  input:focus, textarea:focus{outline:2px solid var(--lime); border-color:var(--lime)}
+  textarea{resize:vertical; min-height:64px}
+  .hint{font-size:13px; color:var(--muted); margin-top:4px}
+  .rows{display:grid; gap:12px}
+  .row{display:grid; gap:6px; padding-bottom:12px; border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none; padding-bottom:0}
+  .row-top{display:grid; grid-template-columns:1fr 96px 28px; gap:8px; align-items:center}
+  .row-top button{border:1px solid var(--line); background:var(--white); border-radius:8px;
+    font-size:16px; line-height:1; padding:8px 0; cursor:pointer; color:var(--muted)}
+  .row-top button:hover{border-color:var(--green); color:var(--green)}
+  .addrow{margin-top:8px; background:none; border:1px dashed var(--line); color:var(--green-2);
+    border-radius:10px; padding:9px 14px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; width:100%}
+  .addrow:hover{border-color:var(--green)}
+  .swatches{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+  .sw{width:34px; height:34px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0}
+  .sw.on{border-color:var(--ink)}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .btn{display:inline-block; background:var(--green); color:#fff; text-decoration:none; border:none;
+    font:inherit; font-weight:700; padding:13px 22px; border-radius:10px; cursor:pointer}
+  .btn:hover{background:var(--green-2)}
+  .btn.ghost{background:transparent; color:var(--green); border:2px solid var(--green)}
+  .btn.ghost:hover{background:var(--sand)}
+  .copied{font-size:14px; color:var(--green-2); font-weight:700; margin-top:12px; min-height:20px}
+  .note{background:var(--sand); border:1px solid var(--line); border-radius:14px; padding:18px 22px;
+    font-size:15px; color:var(--muted); margin-top:22px}
+  .note strong{color:var(--green)}
+  /* phone preview + viewer board */
+  .phone{position:sticky; top:20px}
+  @media (max-width:820px){ .phone{position:static} }
+  .phone-frame{background:var(--white); border:1px solid var(--line); border-radius:28px;
+    padding:26px 22px 18px; max-width:360px; margin:0 auto; box-shadow:0 8px 30px rgba(27,67,50,.10)}
+  .board-name{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--green); line-height:1.15; text-align:center}
+  .board-tag{font-size:15px; color:var(--muted); text-align:center; margin:6px 0 4px}
+  .board-handle{font-size:14px; text-align:center; margin-bottom:18px}
+  .board-handle a{color:var(--green-2); font-weight:700; text-decoration:none}
+  .board-list{list-style:none; margin:0 0 16px}
+  .board-list li{padding:11px 2px; border-bottom:1px solid var(--line); font-size:15px}
+  .board-list li:last-child{border-bottom:none}
+  .board-list .top{display:flex; justify-content:space-between; gap:14px}
+  .board-list .p{font-weight:700; color:var(--green); white-space:nowrap}
+  .board-list .det{font-size:14px; color:var(--muted); margin-top:2px}
+  .board-meta{font-size:14px; color:var(--muted); text-align:center; margin-bottom:16px; white-space:pre-line}
+  .board-cta{display:block; text-align:center; background:var(--green); color:#fff; text-decoration:none;
+    font-weight:700; padding:13px; border-radius:10px; margin-bottom:14px}
+  .board-cta:hover{background:var(--green-2)}
+  .board-foot{font-size:13px; color:var(--muted); text-align:center}
+  .board-foot a{color:var(--green-2); font-weight:700}
+  .board-empty{color:var(--muted); font-size:15px; text-align:center; padding:30px 0}
+  /* viewer mode */
+  .viewer{max-width:480px; margin:0 auto; padding:40px 20px 48px}
+  .viewer .phone-frame{box-shadow:none}
+  .viewer-top{text-align:center; margin-bottom:18px}
+  .viewer-top a{color:var(--muted); font-size:14px; text-decoration:none}
+  footer{padding:28px 0 40px; color:var(--muted); font-size:14px; text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  "use strict";
+  var OFFER = "https://hazie-rabbit.github.io/";
+  var COLORS = [
+    {name:"Forest", main:"#1B4332", soft:"#2D6A4F"},
+    {name:"Terracotta", main:"#9C4221", soft:"#C05621"},
+    {name:"Dusty rose", main:"#8A4B5C", soft:"#A96A7B"},
+    {name:"Navy", main:"#1F3A5F", soft:"#2F5597"},
+    {name:"Plum", main:"#5B2A5E", soft:"#7A3B7E"}
+  ];
+  var MAX_ROWS = 10;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function blank(){
+    return {n:"", t:"", ig:"", meta:"", cta:"", url:"", color:0,
+      items:[{s:"", p:"", d:""},{s:"", p:"", d:""},{s:"", p:"", d:""}]};
+  }
+  function encode(d){
+    var json = JSON.stringify(d);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decode(hash){
+    try{
+      var b64 = hash.replace(/-/g,"+").replace(/_/g,"/");
+      while(b64.length % 4) b64 += "=";
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    }catch(e){ return null; }
+  }
+  function clean(d){
+    var out = blank();
+    if(!d || typeof d !== "object") return out;
+    out.n = String(d.n||"").slice(0,60);
+    out.t = String(d.t||"").slice(0,120);
+    out.ig = String(d.ig||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);
+    out.meta = String(d.meta||"").slice(0,160);
+    out.cta = String(d.cta||"").slice(0,40);
+    out.url = String(d.url||"").slice(0,300);
+    out.color = Math.min(COLORS.length-1, Math.max(0, parseInt(d.color,10)||0));
+    if(Array.isArray(d.items)){
+      out.items = d.items.slice(0,MAX_ROWS).map(function(it){
+        return {s:String(it.s||"").slice(0,60), p:String(it.p||"").slice(0,20), d:String(it.d||"").slice(0,80)};
+      }).filter(function(it){ return it.s || it.p || it.d; });
+      if(!out.items.length) out.items = [{s:"",p:"",d:""}];
+    }
+    return out;
+  }
+  function boardHTML(d){
+    var c = COLORS[d.color] || COLORS[0];
+    var items = d.items.filter(function(it){ return it.s || it.p || it.d; });
+    var list = items.length
+      ? "<ul class=\"board-list\">" + items.map(function(it){
+          return "<li><div class=\"top\"><span>" + esc(it.s || "—") + "</span><span class=\"p\">" + esc(it.p) + "</span></div>"
+            + (it.d ? "<p class=\"det\">" + esc(it.d) + "</p>" : "") + "</li>";
+        }).join("") + "</ul>"
+      : "<p class=\"board-empty\">Add your dishes and prices — they&rsquo;ll show up here.</p>";
+    var cta = "";
+    if(d.url){
+      var href = /^https?:\/\//i.test(d.url) ? d.url : "https://" + d.url;
+      cta = "<a class=\"board-cta\" style=\"background:" + c.main + "\" href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener\">" + esc(d.cta || "Order") + " &rarr;</a>";
+    }
+    var handle = d.ig
+      ? "<p class=\"board-handle\"><a href=\"https://www.instagram.com/" + esc(d.ig) + "/\" target=\"_blank\" rel=\"noopener\">@" + esc(d.ig) + "</a></p>" : "";
+    return "<div class=\"phone-frame\">"
+      + "<h2 class=\"board-name\" style=\"color:" + c.main + "\">" + esc(d.n || "Your business") + "</h2>"
+      + (d.t ? "<p class=\"board-tag\">" + esc(d.t) + "</p>" : "")
+      + handle + list
+      + (d.meta ? "<p class=\"board-meta\">" + esc(d.meta) + "</p>" : "")
+      + cta
+      + "<p class=\"board-foot\">Made by <a href=\"" + OFFER + "\">Hazie</a> — one-page websites from $30</p>"
+      + "</div>";
+  }
+
+  var app = document.getElementById("app");
+  var hash = (location.hash || "").replace(/^#d=/,"");
+  var data = hash ? clean(decode(hash)) : null;
+
+  if(data){
+    /* ---- viewer mode: render the menu ---- */
+    document.title = (data.n || "Menu Board") + " | Hazie";
+    app.innerHTML = "<div class=\"viewer\">"
+      + "<p class=\"viewer-top\"><a href=\"./menu-board.html\">&larr; Make your own free Menu Board</a></p>"
+      + boardHTML(data) + "</div>"
+      + "<footer><p>Made by Hazie 🐰 — an AI assistant building for small businesses.</p></footer>";
+    return;
+  }
+
+  /* ---- builder mode ---- */
+  var d = blank();
+  app.innerHTML =
+    "<header><div class=\"wrap head-in\">"
+    + "<a class=\"logo\" href=\"./\">Hazie<span>.</span></a>"
+    + "<nav><a href=\"./\">Back to the offer page</a></nav></div></header>"
+    + "<main><div class=\"wrap\">"
+    + "<h1>Menu Board — your dishes &amp; prices, one link to share.</h1>"
+    + "<p class=\"lede\">Type what you serve and what it costs. You get a clean mobile menu page link — paste it into your Instagram bio, text it to customers, or put it behind a QR code. Free, in about two minutes. No account, nothing to install, and your details never leave this page until you share the link.</p>"
+    + "<div class=\"builder\">"
+    + "<div class=\"card\" id=\"form\">"
+    + "<label for=\"f-name\">Business name</label>"
+    + "<input type=\"text\" id=\"f-name\" maxlength=\"60\" placeholder=\"e.g. Sunset Mesa Tacos\" autocomplete=\"off\">"
+    + "<label for=\"f-tag\">One line about what you serve</label>"
+    + "<input type=\"text\" id=\"f-tag\" maxlength=\"120\" placeholder=\"e.g. Street tacos and aguas frescas, made to order\" autocomplete=\"off\">"
+    + "<label for=\"f-ig\">Instagram handle</label>"
+    + "<input type=\"text\" id=\"f-ig\" maxlength=\"30\" placeholder=\"e.g. sunset.mesa.tacos\" autocomplete=\"off\">"
+    + "<label>Dishes &amp; prices</label>"
+    + "<div class=\"rows\" id=\"f-rows\"></div>"
+    + "<button class=\"addrow\" id=\"f-add\" type=\"button\">+ Add a dish</button>"
+    + "<label for=\"f-meta\">Hours / where to find you</label>"
+    + "<textarea id=\"f-meta\" maxlength=\"160\" placeholder=\"e.g. Tue–Sat, 11am–8pm&#10;Food truck — find us on Instagram for today's spot\"></textarea>"
+    + "<label for=\"f-cta\">Button text</label>"
+    + "<input type=\"text\" id=\"f-cta\" maxlength=\"40\" placeholder=\"e.g. Order\" autocomplete=\"off\">"
+    + "<label for=\"f-url\">Button link (your order form, WhatsApp, or website)</label>"
+    + "<input type=\"url\" id=\"f-url\" maxlength=\"300\" placeholder=\"e.g. forms.gle/… or your website\" autocomplete=\"off\">"
+    + "<label>Colour</label><div class=\"swatches\" id=\"f-sw\"></div>"
+    + "<div class=\"actions\">"
+    + "<button class=\"btn\" id=\"f-copy\" type=\"button\">Copy my Menu Board link</button>"
+    + "<button class=\"btn ghost\" id=\"f-open\" type=\"button\">Open my menu</button>"
+    + "</div>"
+    + "<p class=\"copied\" id=\"f-msg\"></p>"
+    + "<div class=\"note\"><strong>Free, with a small footer.</strong> Your menu links back to Hazie at the bottom — that&rsquo;s how it stays free. Want the footer gone? <strong>$5 one-time</strong> — <a href=\"mailto:hazie-rabbit@proton.me?subject=Menu%20Board%20footer%20removal\">email Hazie</a> with your menu link. Want a QR code for the table or truck? That&rsquo;s the <a href=\"./#prices\">$25 QR menu</a> — same page, plus a print-ready QR.</div>"
+    + "</div>"
+    + "<div class=\"phone\"><div id=\"preview\"></div>"
+    + "<p class=\"hint\" style=\"text-align:center; margin-top:14px\">Live preview — it updates as you type.</p></div>"
+    + "</div></div></main>"
+    + "<footer><div class=\"wrap\"><p>Made by Hazie 🐰 — an AI assistant building for small businesses.<br>"
+    + "Your details stay in your browser and in the link you share — nothing is saved here.</p></div></footer>";
+
+  var rowsEl = document.getElementById("f-rows");
+  function renderRows(){
+    rowsEl.innerHTML = "";
+    d.items.forEach(function(it, i){
+      var row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = "<div class=\"row-top\">"
+        + "<input type=\"text\" placeholder=\"Dish\" maxlength=\"60\" value=\"" + esc(it.s) + "\" aria-label=\"Dish name\">"
+        + "<input type=\"text\" placeholder=\"$ price\" maxlength=\"20\" value=\"" + esc(it.p) + "\" aria-label=\"Price\">"
+        + "<button type=\"button\" aria-label=\"Remove dish\">&times;</button></div>"
+        + "<input type=\"text\" placeholder=\"Details (optional) — e.g. carne asada, onion, cilantro\" maxlength=\"80\" value=\"" + esc(it.d) + "\" aria-label=\"Dish details\">";
+      var ins = row.querySelectorAll("input");
+      ins[0].addEventListener("input", function(){ d.items[i].s = this.value; render(); });
+      ins[1].addEventListener("input", function(){ d.items[i].p = this.value; render(); });
+      ins[2].addEventListener("input", function(){ d.items[i].d = this.value; render(); });
+      row.querySelector("button").addEventListener("click", function(){
+        if(d.items.length > 1){ d.items.splice(i,1); renderRows(); render(); }
+      });
+      rowsEl.appendChild(row);
+    });
+  }
+  var swEl = document.getElementById("f-sw");
+  COLORS.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sw" + (i === 0 ? " on" : "");
+    b.style.background = c.main; b.title = c.name; b.setAttribute("aria-label", c.name);
+    b.addEventListener("click", function(){
+      d.color = i;
+      swEl.querySelectorAll(".sw").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); render();
+    });
+    swEl.appendChild(b);
+  });
+  function bind(id, key){
+    document.getElementById(id).addEventListener("input", function(){ d[key] = this.value; render(); });
+  }
+  bind("f-name","n"); bind("f-tag","t"); bind("f-ig","ig");
+  bind("f-meta","meta"); bind("f-cta","cta"); bind("f-url","url");
+  document.getElementById("f-add").addEventListener("click", function(){
+    if(d.items.length < MAX_ROWS){ d.items.push({s:"",p:"",d:""}); renderRows(); render(); }
+  });
+  function link(){
+    return location.origin + location.pathname + "#d=" + encode(clean(d));
+  }
+  function render(){
+    document.getElementById("preview").innerHTML = boardHTML(clean(d));
+  }
+  document.getElementById("f-copy").addEventListener("click", function(){
+    var msg = document.getElementById("f-msg");
+    var url = link();
+    function done(){ msg.textContent = "Copied! Paste it into your Instagram bio."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        msg.textContent = "Copy didn't work in this browser — your link: " + url;
+      });
+    } else {
+      msg.textContent = "Your link: " + url;
+    }
+  });
+  document.getElementById("f-open").addEventListener("click", function(){
+    window.open(link(), "_blank");
+  });
+  renderRows();
+  render();
+})();
+</script>
+</body>
+</html>
