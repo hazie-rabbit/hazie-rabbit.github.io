@@ -142,12 +142,16 @@
     }
     return out;
   }
+  function price(p){
+    p = String(p || "");
+    return /^\d/.test(p) ? "$" + p : p;
+  }
   function boardHTML(d){
     var c = COLORS[d.color] || COLORS[0];
     var items = d.items.filter(function(it){ return it.s || it.p || it.d; });
     var list = items.length
       ? "<ul class=\"board-list\">" + items.map(function(it){
-          return "<li><div class=\"top\"><span>" + esc(it.s || "—") + "</span><span class=\"p\">" + esc(it.p) + "</span></div>"
+          return "<li><div class=\"top\"><span>" + esc(it.s || "—") + "</span><span class=\"p\">" + esc(price(it.p)) + "</span></div>"
             + (it.d ? "<p class=\"det\">" + esc(it.d) + "</p>" : "") + "</li>";
         }).join("") + "</ul>"
       : "<p class=\"board-empty\">Add your dishes and prices — they&rsquo;ll show up here.</p>";

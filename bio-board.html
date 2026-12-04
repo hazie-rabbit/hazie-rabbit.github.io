@@ -139,12 +139,16 @@
     }
     return out;
   }
+  function price(p){
+    p = String(p || "");
+    return /^\d/.test(p) ? "$" + p : p;
+  }
   function boardHTML(d){
     var c = COLORS[d.color] || COLORS[0];
     var items = d.items.filter(function(it){ return it.s || it.p; });
     var list = items.length
       ? "<ul class=\"board-list\">" + items.map(function(it){
-          return "<li><span>" + esc(it.s || "—") + "</span><span class=\"p\">" + esc(it.p) + "</span></li>";
+          return "<li><span>" + esc(it.s || "—") + "</span><span class=\"p\">" + esc(price(it.p)) + "</span></li>";
         }).join("") + "</ul>"
       : "<p class=\"board-empty\">Add your services and prices — they&rsquo;ll show up here.</p>";
     var cta = "";
